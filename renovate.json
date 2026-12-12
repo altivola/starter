@@ -3,6 +3,7 @@
   "extends": ["config:recommended"],
   "timezone": "Asia/Jakarta",
   "schedule": ["before 6am on monday"],
+  "prHourlyLimit": 0,
   "packageRules": [
     {
       "description": "Auto merge minor and patch updates of stable packages when CI is green",
@@ -11,8 +12,8 @@
       "automerge": true
     },
     {
-      "description": "Keep the Better Auth library and its CLI on the same version",
-      "matchPackageNames": ["better-auth", "auth"],
+      "description": "Keep the Better Auth library, its CLI and its plugins on the same version",
+      "matchPackageNames": ["better-auth", "auth", "/^@better-auth//"],
       "groupName": "better-auth"
     },
     {

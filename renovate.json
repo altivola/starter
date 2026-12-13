@@ -19,6 +19,11 @@
     {
       "matchPackageNames": ["/^@orpc//"],
       "groupName": "orpc"
+    },
+    {
+      "description": "Keep @types/node on Node 24, the version this project runs on, not the newest",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25"
     }
   ]
 }

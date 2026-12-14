@@ -48,7 +48,7 @@ if (command === 'pull') {
     const upstream = parseEnv(readFileSync(join(dir, '..', 'starter', 'prod.env'), 'utf8'))
     for (const name of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET']) {
       const value = upstream[name]
-      if (!value) throw new Error(`Missing ${name} for Altivola Auth`)
+      if (!value) throw new Error(`Missing ${name} for Pinguin Charming Account (auth hub)`)
       values[name] = value
     }
   }

@@ -81,7 +81,7 @@ The web app and the API always share one origin: the Vite proxy in dev, nginx in
 
 ## Using this template for a new project
 
-1. `gh repo create altivola/altivola-<thing> --template altivola/starter --public --clone`
+1. `gh repo create pinguincharming/pichy-<thing> --template pinguincharming/starter --public --clone`
 2. Replace `App` in `apps/web/index.html`, `apps/web/vite.config.ts` (PWA manifest), `apps/web/src/routes/root.tsx`, and `apps/api/src/app.ts` (`openapiInfo`).
 3. Replace the Worker name, Hyperdrive id, queue name, and `BETTER_AUTH_URL` in `apps/api/wrangler.jsonc` (see Deploy).
 4. Delete the notes example once you have your own feature (procedure, migration, test, page).
@@ -109,7 +109,7 @@ First deploy of a new project, from `apps/api`:
 
 **Automatic deploys:** after the first deploy, every push to `main` runs the `deploy` job in CI once the checks pass: migrations on Neon, Hyperdrive URL, `wrangler deploy`, then Worker secrets. It reads every value from the private secrets repo, so it needs:
 
-- secret `SECRETS_REPO_TOKEN`: set once on the `altivola` org, shared by every repo (the GitHub token `GH_DEPLOY_TOKEN` from `secrets/ci.env`)
+- secret `SECRETS_REPO_TOKEN`: set once on the `pinguincharming` org, shared by every repo (the GitHub token `GH_DEPLOY_TOKEN` from `secrets/ci.env`)
 - repo variable `DEPLOY=cloudflare` (a new repo from this template does not deploy until it is set)
 
 Changing `prod.env` in the secrets repo starts the same job.
@@ -120,9 +120,9 @@ Sign in stays passwordless (magic link or OAuth) because the free Workers plan a
 
 Black, yellow `#FAFB03`, and white. Yellow is only used as a fill behind black text (`highlight` class, primary buttons in dark mode), never as text on white. Tokens live in `packages/ui/tokens.css`.
 
-## Altivola sign-in
+## Pinguin Charming sign-in
 
-Altivola Auth is an OpenID Connect provider built from this repo. It runs as a
+Pinguin Charming Account is an OpenID Connect provider built from this repo. It runs as a
 separate Worker with its own PostgreSQL database, Better Auth secret and sign-in
 session. Starter and other apps issue their own local sessions after a
 successful authorization code exchange. Opening another participating app can
@@ -155,7 +155,7 @@ Each app manages its existing local sessions.
    `--config` when setting hub secrets. Check that
    `/.well-known/openid-configuration` reports the hub origin as its issuer.
 
-Altivola Starter CI also deploys the Auth Worker when `auth/prod.env` is
+Starter CI also deploys the Auth Worker when `auth/prod.env` is
 available in the private secrets repo. The hub has its own database URL and
 signing secret. CI takes the shared Google and GitHub credentials from
 `starter/prod.env`.
@@ -167,7 +167,7 @@ app and each environment separately. The command prints the app's credentials
 once, and the hub stores a hash of the secret.
 
 ```sh
-node packages/auth/register-client.ts 'Altivola Starter' \
+node packages/auth/register-client.ts 'Pichy Starter' \
   https://starter.altivola.workers.dev/api/auth/callback/altivola
 ```
 

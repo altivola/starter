@@ -62,10 +62,10 @@ export function createHub(env: Env, sql: Sql, ipAddressHeaders?: string[]) {
       if (session) {
         return c.html(
           page(
-            'Your Altivola account',
+            'Your Pinguin Charming Account',
             html`
           <p>Signed in as <strong>${session.user.email}</strong>.</p>
-          <div class="actions"><button id="sign-out">Sign out of Altivola</button></div>
+          <div class="actions"><button id="sign-out">Sign out of Pinguin Charming</button></div>
           <p id="status" role="status"></p>
         `,
           ),
@@ -82,14 +82,14 @@ export function createHub(env: Env, sql: Sql, ipAddressHeaders?: string[]) {
     const message = error
       ? 'Sign-in could not be completed. Please try again.'
       : unavailable
-        ? `${providerName} sign-in is unavailable on this Altivola environment.`
+        ? `${providerName} sign-in is unavailable on this Pinguin Charming environment.`
         : ''
 
     return c.html(
       page(
-        'Sign in to Altivola',
+        'Sign in with Pinguin Charming',
         html`
-      <p>Use one account across your Altivola apps.</p>
+      <p>Use one account across your Pichy apps.</p>
       <div class="actions">
         ${providers.google ? html`<button data-provider="google" data-auto="${String(autoProvider === 'google')}">Continue with Google</button>` : ''}
         ${providers.github ? html`<button data-provider="github" data-auto="${String(autoProvider === 'github')}">Continue with GitHub</button>` : ''}
@@ -168,11 +168,11 @@ function page(title: string, body: ReturnType<typeof html>) {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>${title} | Altivola</title>
+        <title>${title} | Pinguin Charming</title>
         <link rel="stylesheet" href="/login.css">
         <script defer src="/login.js"></script>
       </head>
-      <body><main><p class="brand">Altivola</p><h1>${title}</h1>${body}</main></body>
+      <body><main><p class="brand">Pinguin Charming</p><h1>${title}</h1>${body}</main></body>
     </html>`
 }
 

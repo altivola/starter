@@ -73,7 +73,7 @@ export function createAuth(options: AuthOptions) {
               config: [
                 {
                   providerId: 'altivola',
-                  name: 'Altivola',
+                  name: 'Pinguin Charming',
                   clientId: altivola.clientId,
                   clientSecret: altivola.clientSecret,
                   discoveryUrl: `${altivola.issuer}/.well-known/openid-configuration`,

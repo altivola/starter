@@ -8,7 +8,7 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      // Dedicated Altivola Auth database. Keep Hyperdrive caching disabled.
+      // Dedicated Pinguin Charming Account (auth hub) database. Keep Hyperdrive caching disabled.
       "id": "fe245b12a4944de5b20d23f2b05e9578",
       "localConnectionString": "postgres://app:app@localhost:5432/hub"
     }

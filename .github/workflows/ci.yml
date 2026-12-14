@@ -55,7 +55,7 @@ jobs:
       - name: Check out the private secrets repo
         uses: actions/checkout@v5
         with:
-          repository: altivola/secrets
+          repository: pinguincharming/secrets
           token: ${{ secrets.SECRETS_REPO_TOKEN }}
           path: .secrets
           persist-credentials: false
@@ -94,8 +94,8 @@ jobs:
           echo "::add-mask::$url"
           pnpm exec wrangler hyperdrive update "$id" --connection-string="$url" > /dev/null
 
-      - name: Deploy Altivola Auth
-        if: github.repository == 'altivola/starter'
+      - name: Deploy Pinguin Charming Account (auth hub)
+        if: github.repository == 'pinguincharming/starter'
         run: |
           file=.secrets/auth/prod.env
           if [ ! -f "$file" ]; then

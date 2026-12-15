@@ -169,7 +169,6 @@ function page(title: string, body: ReturnType<typeof html>) {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>${title} | Pinguin Charming</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter:wght@400;600;700&display=swap">
         <link rel="stylesheet" href="/login.css">
         <script defer src="/login.js"></script>
       </head>
@@ -236,12 +235,12 @@ document.querySelector('#email-sign-in')?.addEventListener('submit', (event) => 
 `
 
 const hubCss = `
-:root { color-scheme: light; font: 16px/1.5 Inter, system-ui, sans-serif; color: #1d2440; background: #fff8ec }
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1d2440; background: #fff8ec }
 * { box-sizing: border-box }
 body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 1rem }
 main { width: min(100%, 28rem); padding: clamp(1.4rem, 6vw, 2.5rem); background: #ffffff; border: 1px solid #e3d8c3; border-radius: 1.5rem }
 .brand { color: #5b6380; font-weight: 700; margin: 0 0 1rem }
-h1 { font: 600 2rem/1.15 Fredoka, ui-rounded, system-ui, sans-serif; margin: 0 }
+h1 { font: 600 2rem/1.15 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; margin: 0 }
 .actions, form { display: grid; gap: .6rem; margin-top: 1.25rem }
 form { margin-top: .6rem }
 button, input { font: inherit; min-height: 2.75rem; border: 1px solid #cbbfa8; border-radius: .6rem; padding: .5rem .8rem }

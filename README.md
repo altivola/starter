@@ -118,7 +118,7 @@ Sign in stays passwordless (magic link or OAuth) because the free Workers plan a
 
 ## Brand
 
-Black, yellow `#FAFB03`, and white. Yellow is only used as a fill behind black text (`highlight` class, primary buttons in dark mode), never as text on white. Tokens live in `packages/ui/tokens.css`.
+Pinguin Charming colours, taken from the Pichy penguin: paper `#fff8ec`, ink navy `#1d2440`, ice `#bfe3f2`, and sun `#ffc93c` for highlights and the main action. Text on sun or ice is always ink. Headings use Fredoka, body text Inter. Tokens live in `packages/ui/tokens.css`.
 
 ## Pinguin Charming sign-in
 

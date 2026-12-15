@@ -1,11 +1,13 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fredoka";
 @import "@app/ui/tokens.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka Variable", ui-rounded, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -39,9 +41,14 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+  }
 }
 
-/* The Opini-style marker: a yellow block behind black text. */
+/* The marker: a sun-yellow block behind ink text. */
 @utility highlight {
-  @apply bg-highlight text-highlight-foreground px-1;
+  @apply bg-highlight text-highlight-foreground rounded-md px-1;
 }

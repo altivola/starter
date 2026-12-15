@@ -1,58 +1,67 @@
 /*
- * Personal brand tokens: black, yellow #FAFB03, white (Opini.id style).
- * Yellow is a fill with black text, never text on white (contrast 1.1:1).
- * Names follow shadcn/ui so its components pick these up directly.
+ * Pinguin Charming brand tokens (15 Dec 2026), taken from the Pichy penguin:
+ * paper #fff8ec, ink navy #1d2440 (the logo letters), ice #bfe3f2 (the penguin),
+ * sun #ffc93c for highlights and the main action, beak #f0963c and leaf #b8e65a as small accents.
+ * Text on sun or ice is always ink. Names follow shadcn/ui so its components pick these up directly.
  */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  --background: #ffffff;
-  --foreground: #000000;
+  --paper: #fff8ec;
+  --ink: #1d2440;
+  --ice: #bfe3f2;
+  --sun: #ffc93c;
+  --beak: #f0963c;
+  --leaf: #b8e65a;
+  --night: #141a2e;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
   --card: #ffffff;
-  --card-foreground: #000000;
+  --card-foreground: var(--ink);
   --popover: #ffffff;
-  --popover-foreground: #000000;
+  --popover-foreground: var(--ink);
 
-  --primary: #000000;
-  --primary-foreground: #ffffff;
-  --secondary: #ececec;
-  --secondary-foreground: #000000;
-  --muted: #ececec;
-  --muted-foreground: #444444;
-  --accent: #fafb03;
-  --accent-foreground: #000000;
-  --destructive: #d92d20;
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ice);
+  --secondary-foreground: var(--ink);
+  --muted: #f3ebdb;
+  --muted-foreground: #5b6380;
+  --accent: #e6f3f9;
+  --accent-foreground: var(--ink);
+  --destructive: #d9363e;
 
-  --border: #dfdfdf;
-  --input: #c4c4c4;
-  --ring: #000000;
+  --border: #e3d8c3;
+  --input: #cbbfa8;
+  --ring: #5aa9cf;
 
-  --highlight: #fafb03;
-  --highlight-foreground: #000000;
+  --highlight: var(--sun);
+  --highlight-foreground: var(--ink);
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #111111;
-  --card-foreground: #ffffff;
-  --popover: #111111;
-  --popover-foreground: #ffffff;
+  --background: var(--night);
+  --foreground: #fff4e0;
+  --card: #1c2440;
+  --card-foreground: #fff4e0;
+  --popover: #1c2440;
+  --popover-foreground: #fff4e0;
 
-  --primary: #fafb03;
-  --primary-foreground: #000000;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #ffffff;
-  --muted: #1a1a1a;
-  --muted-foreground: #c4c4c4;
-  --accent: #fafb03;
-  --accent-foreground: #000000;
-  --destructive: #f97066;
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ice);
+  --secondary-foreground: var(--ink);
+  --muted: #222a48;
+  --muted-foreground: #aab2cc;
+  --accent: #2a3354;
+  --accent-foreground: #fff4e0;
+  --destructive: #f2555a;
 
-  --border: #333333;
-  --input: #444444;
-  --ring: #fafb03;
+  --border: #2f385c;
+  --input: #48527a;
+  --ring: var(--ice);
 
-  --highlight: #fafb03;
-  --highlight-foreground: #000000;
+  --highlight: var(--sun);
+  --highlight-foreground: var(--ink);
 }

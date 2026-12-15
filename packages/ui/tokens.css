@@ -1,8 +1,8 @@
 /*
  * Pinguin Charming brand tokens (15 Dec 2026), taken from the Pichy penguin:
- * paper #fff8ec, ink navy #1d2440 (the logo letters), ice #bfe3f2 (the penguin),
- * sun #ffc93c for highlights and the main action, beak #f0963c and leaf #b8e65a as small accents.
- * Text on sun or ice is always ink. Names follow shadcn/ui so its components pick these up directly.
+ * paper #fff8ec, ink navy #1d2440 (the logo letters) and ice #bfe3f2 (the penguin). No yellow.
+ * Light mode: ink buttons with paper text, ice highlights. Dark mode: ice buttons and highlights with ink text.
+ * Names follow shadcn/ui so its components pick these up directly.
  */
 :root {
   --radius: 0.875rem;
@@ -10,9 +10,6 @@
   --paper: #fff8ec;
   --ink: #1d2440;
   --ice: #bfe3f2;
-  --sun: #ffc93c;
-  --beak: #f0963c;
-  --leaf: #b8e65a;
   --night: #141a2e;
 
   --background: var(--paper);
@@ -22,8 +19,8 @@
   --popover: #ffffff;
   --popover-foreground: var(--ink);
 
-  --primary: var(--sun);
-  --primary-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
   --secondary: var(--ice);
   --secondary-foreground: var(--ink);
   --muted: #f3ebdb;
@@ -36,7 +33,7 @@
   --input: #cbbfa8;
   --ring: #5aa9cf;
 
-  --highlight: var(--sun);
+  --highlight: var(--ice);
   --highlight-foreground: var(--ink);
 }
 
@@ -48,10 +45,10 @@
   --popover: #1c2440;
   --popover-foreground: #fff4e0;
 
-  --primary: var(--sun);
+  --primary: var(--ice);
   --primary-foreground: var(--ink);
-  --secondary: var(--ice);
-  --secondary-foreground: var(--ink);
+  --secondary: #2a3354;
+  --secondary-foreground: #fff4e0;
   --muted: #222a48;
   --muted-foreground: #aab2cc;
   --accent: #2a3354;
@@ -62,6 +59,6 @@
   --input: #48527a;
   --ring: var(--ice);
 
-  --highlight: var(--sun);
+  --highlight: var(--ice);
   --highlight-foreground: var(--ink);
 }

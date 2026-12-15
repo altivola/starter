@@ -48,7 +48,7 @@
   }
 }
 
-/* The marker: a sun-yellow block behind ink text. */
+/* The marker: an ice-blue block behind ink text. */
 @utility highlight {
   @apply bg-highlight text-highlight-foreground rounded-md px-1;
 }

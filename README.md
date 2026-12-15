@@ -118,7 +118,7 @@ Sign in stays passwordless (magic link or OAuth) because the free Workers plan a
 
 ## Brand
 
-Pinguin Charming colours, taken from the Pichy penguin: paper `#fff8ec`, ink navy `#1d2440`, ice `#bfe3f2`, and sun `#ffc93c` for highlights and the main action. Text on sun or ice is always ink. Headings use Fredoka, body text Inter. Tokens live in `packages/ui/tokens.css`.
+Pinguin Charming colours, taken from the Pichy penguin: paper `#fff8ec`, ink navy `#1d2440`, and ice `#bfe3f2`, no yellow. Light mode has ink buttons and ice highlights; dark mode has ice buttons and highlights, always with ink text on ice. Headings use Fredoka, body text Inter. Tokens live in `packages/ui/tokens.css`.
 
 ## Pinguin Charming sign-in
 

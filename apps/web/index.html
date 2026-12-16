@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#fff8ec" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>App</title>
+    <title>Pichy Starter</title>
     <script>
       // Apply the saved or system theme before first paint to avoid a flash.
       try {
+        if (localStorage.getItem('pichy.locale') === 'en') document.documentElement.lang = 'en'
         const saved = localStorage.getItem('theme')
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        if (dark) document.documentElement.classList.add('dark')
+        if (dark) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#101010'
+        }
       } catch {}
     </script>
   </head>

@@ -14,10 +14,10 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'App',
-        short_name: 'App',
-        theme_color: '#000000',
-        background_color: '#000000',
+        name: 'Pichy Starter',
+        short_name: 'Pichy Starter',
+        theme_color: '#fff8ec',
+        background_color: '#fff8ec',
         display: 'standalone',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

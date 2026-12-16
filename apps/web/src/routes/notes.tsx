@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth'
+import { useCopy } from '@/lib/locale'
 import { orpc } from '@/lib/orpc'
 import { rootRoute } from './root'
 
@@ -20,6 +21,7 @@ export const notesRoute = createRoute({
 })
 
 function NotesPage() {
+  const t = useCopy()
   const queryClient = useQueryClient()
   const [body, setBody] = useState('')
   const notes = useQuery(orpc.notes.list.queryOptions({ input: { limit: 50 } }))
@@ -37,9 +39,7 @@ function NotesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold tracking-tight">
-        Your <span className="highlight">notes</span>
-      </h1>
+      <h1 className="text-4xl font-semibold tracking-tight">{t('Catatan kamu', 'Your notes')}</h1>
 
       <form
         className="flex gap-2"
@@ -49,21 +49,31 @@ function NotesPage() {
         }}
       >
         <Input
-          aria-label="New note"
-          placeholder="Write something..."
+          aria-label={t('Catatan baru', 'New note')}
+          placeholder={t('Tulis sesuatu...', 'Write something...')}
           value={body}
           maxLength={2000}
           onChange={(event) => setBody(event.target.value)}
         />
         <Button type="submit" disabled={create.isPending || !body.trim()}>
-          Add
+          {t('Tambah', 'Add')}
         </Button>
       </form>
 
-      {notes.isPending && <p className="text-sm text-muted-foreground">Loading...</p>}
-      {notes.error && <p className="text-sm text-destructive">{notes.error.message}</p>}
-      {notes.data?.length === 0 && <p className="text-sm text-muted-foreground">No notes yet.</p>}
+      {notes.isPending && <p className="text-sm text-muted-foreground">{t('Memuat...', 'Loading...')}</p>}
+      {notes.error && <p className="text-sm text-destructive">{t('Gagal memuat catatan.', 'Could not load notes.')}</p>}
+      {notes.data?.length === 0 && (
+        <Card className="items-center gap-3 text-center">
+          <img src="/mata-belo.webp" alt="" width="76" />
+          <p className="text-muted-foreground">{t('Belum ada catatan.', 'No notes yet.')}</p>
+        </Card>
+      )}
 
+      {(create.isError || remove.isError) && (
+        <p role="alert" className="text-sm text-destructive">
+          {t('Perubahan gagal disimpan. Coba lagi ya.', 'Could not save changes. Please try again.')}
+        </p>
+      )}
       <ul className="space-y-2">
         {notes.data?.map((note) => (
           <li key={note.id}>
@@ -71,12 +81,14 @@ function NotesPage() {
               <CardContent className="flex items-start justify-between gap-4 py-3">
                 <div className="min-w-0">
                   <p className="break-words whitespace-pre-wrap">{note.body}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{note.createdAt.toLocaleString()}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {note.createdAt.toLocaleString(document.documentElement.lang)}
+                  </p>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Delete note"
+                  aria-label={t('Hapus catatan', 'Delete note')}
                   disabled={remove.isPending}
                   onClick={() => remove.mutate({ id: note.id })}
                 >

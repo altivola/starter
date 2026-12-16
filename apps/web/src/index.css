@@ -52,3 +52,115 @@
 @utility highlight {
   @apply bg-highlight text-highlight-foreground rounded-md px-1;
 }
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(ellipse at 72% 8%, #ffffff88, transparent 42%), linear-gradient(#bfe3f2, transparent 78%);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
+}
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  background-image: none;
+}
+[data-slot="card"] {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+[data-slot="button"] {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"]:enabled:hover {
+    transform: translateY(-2px);
+  }
+  [data-slot="button"]:enabled:active {
+    transform: translateY(1px);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: reveal 0.52s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(var(--reach) at var(--origin));
+  }
+}
+@media (max-width: 360px) {
+  header a {
+    font-size: 16px;
+  }
+  header a img {
+    width: 28px;
+  }
+}
+
+/* Sign-in backdrop (components/login-scene.tsx). */
+.login-hill-back {
+  fill: #e4f3fa;
+}
+.login-hill-front {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+.login-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #bfe3f2;
+  opacity: 0.9;
+}
+.dark .login-hill-back {
+  fill: #161a1f;
+  stroke: #bfe3f2;
+  stroke-opacity: 0.18;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.dark .login-hill-front {
+  fill: #1c1c1c;
+  opacity: 1;
+}
+.dark .login-dot {
+  background: #f4f1ea;
+  box-shadow: none;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .login-dot {
+    animation: snow 10s linear infinite;
+  }
+  .dark .login-dot {
+    animation: twinkle 5s ease-in-out infinite;
+  }
+}
+@keyframes snow {
+  from {
+    transform: translate(0, -20px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(24px, 40vh);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}

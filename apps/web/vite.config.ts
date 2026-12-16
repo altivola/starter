@@ -16,8 +16,8 @@ export default defineConfig({
       manifest: {
         name: 'Pichy Starter',
         short_name: 'Pichy Starter',
-        theme_color: '#fff8ec',
-        background_color: '#fff8ec',
+        theme_color: '#f6f9fb',
+        background_color: '#f6f9fb',
         display: 'standalone',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

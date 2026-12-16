@@ -235,16 +235,16 @@ document.querySelector('#email-sign-in')?.addEventListener('submit', (event) => 
 `
 
 const hubCss = `
-:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1d2440; background: #fff8ec }
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1d2440; background: #f6f9fb }
 * { box-sizing: border-box }
 body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 1rem }
-main { width: min(100%, 28rem); padding: clamp(1.4rem, 6vw, 2.5rem); background: #ffffff; border: 1px solid #e3d8c3; border-radius: 1.5rem }
+main { width: min(100%, 28rem); padding: clamp(1.4rem, 6vw, 2.5rem); background: #ffffff; border: 1px solid #dde5eb; border-radius: 1.5rem }
 .brand { color: #5b6380; font-weight: 700; margin: 0 0 1rem }
 h1 { font: 600 2rem/1.15 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; margin: 0 }
 .actions, form { display: grid; gap: .6rem; margin-top: 1.25rem }
 form { margin-top: .6rem }
-button, input { font: inherit; min-height: 2.75rem; border: 1px solid #cbbfa8; border-radius: .6rem; padding: .5rem .8rem }
-button { background: #1d2440; border-color: #1d2440; color: #fff8ec; cursor: pointer }
+button, input { font: inherit; min-height: 2.75rem; border: 1px solid #c5d1da; border-radius: .6rem; padding: .5rem .8rem }
+button { background: #1d2440; border-color: #1d2440; color: #ffffff; cursor: pointer }
 button:hover { background: #2c365c }
 button:disabled { opacity: .6; cursor: wait }
 input { width: 100%; background: white; color: #1d2440 }
